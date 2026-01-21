@@ -6,6 +6,7 @@ export default function Projects() {
   const [tasks, setTasks] = useState([]);
   const [tagFilter, setTagFilter] = useState("");
   const [ownerFilter, setOwnerFilter] = useState("");
+  const [users, setUsers] = useState([]);
 
   const token = localStorage.getItem("token");
 
@@ -29,9 +30,23 @@ export default function Projects() {
     setTasks(await res.json());
   };
 
+  const fetchUsers = async () => {
+  try {
+    const res = await fetch(
+      "https://workasana-backend-psi.vercel.app/users",
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const data = await res.json();
+    setUsers(data);
+  } catch (err) {
+    console.error(err);
+  }
+};
+
   useEffect(() => {
     fetchProjects();
     fetchTasks();
+    fetchUsers();
   }, []);
 
   const grouped = projects.map((project) => ({
@@ -104,23 +119,13 @@ export default function Projects() {
               ))}
             </select>
 
-            <select
-              className="form-select w-auto bg-light"
-              value={ownerFilter}
-              onChange={(e) => setOwnerFilter(e.target.value)}
-            >
-              <option value="">Filter by Owner</option>
-              {[
-                { id: "John Doe", name: "John Doe" },
-                { id: "Ben Grimes", name: "Ben Grimes" },
-                { id: "James Daniel", name: "James Daniel" },
-                { id: "Patrick Tan", name: "Patrick Tan" },
-              ].map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
+            <select onChange={(e) => setOwnerFilter(e.target.value)}>
+              <option value="">All Owners</option>
+              {users.map(u => (
+                <option key={u._id} value={u._id}>{u.name}</option>
               ))}
             </select>
+
           </div>
 
           {grouped.map(({ project, tasks }) => (

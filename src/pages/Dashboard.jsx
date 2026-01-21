@@ -8,6 +8,7 @@ export default function Dashboard() {
   const [teams, setTeams] = useState([]); 
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [showTaskModal, setShowTaskModal] = useState(false);
+  const [users, setUsers] = useState([]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [projectStatusFilter, setProjectStatusFilter] = useState("All");
@@ -30,12 +31,12 @@ export default function Dashboard() {
   });
 
   const tagsList = ["Urgent", "Bug", "Client", "Feature"];
-  const members = [
-    { id: "John Doe", name: "John Doe" },
-    { id: "Ben Grimes", name: "Ben Grimes" },
-    { id: "James Daniel", name: "James Daniel" },
-    { id: "Patrick Tan", name: "Patrick Tan" },
-  ];
+  // const members = [
+  //   { id: "John Doe", name: "John Doe" },
+  //   { id: "Ben Grimes", name: "Ben Grimes" },
+  //   { id: "James Daniel", name: "James Daniel" },
+  //   { id: "Patrick Tan", name: "Patrick Tan" },
+  // ];
 
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
@@ -66,6 +67,19 @@ export default function Dashboard() {
     }
   };
 
+  const fetchUsers = async () => {
+  try {
+    const res = await fetch(
+      "https://workasana-backend-psi.vercel.app/users",
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    const data = await res.json();
+    setUsers(data);
+  } catch (err) {
+    console.error(err);
+  }
+};
+
   const fetchTeams = async () => {
     try {
       const res = await fetch(
@@ -83,6 +97,7 @@ export default function Dashboard() {
     fetchProjects();
     fetchTasks();
     fetchTeams();
+    fetchUsers();
   }, []);
 
   const handleCreateProject = async (e) => {
@@ -340,7 +355,7 @@ export default function Dashboard() {
 
                       {/* Team Name (plain string) */}
                       <p className="text-muted">
-                        {task.team} — {task.owners.join(", ")}
+                        {task.team} — {task.owners.map(o => o.name).join(", ")}
                       </p>
 
 
@@ -484,17 +499,17 @@ export default function Dashboard() {
 
                 <div className="col-md-6 mb-3">
                   <label>Owners</label>
-                  {members.map((m) => (
-                    <div key={m.id} className="form-check">
-                      <input
-                        className="form-check-input"
-                        type="checkbox"
-                        checked={newTask.owners.includes(m.id)}
-                        onChange={() => handleMultiSelect("owners", m.id)}
-                      />
-                      <label className="form-check-label">{m.name}</label>
-                    </div>
-                  ))}
+                    {users.map((u) => (
+                      <div key={u._id} className="form-check">
+                        <input
+                          className="form-check-input"
+                          type="checkbox"
+                          checked={newTask.owners.includes(u._id)}
+                          onChange={() => handleMultiSelect("owners", u._id)}
+                        />
+                        <label className="form-check-label">{u.name}</label>
+                      </div>
+                    ))}
                 </div>
 
                 <div className="col-md-6 mb-3">
