@@ -14,7 +14,7 @@ export default function Teams() {
 
   const fetchTeams = async () => {
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/teams",
+      "https://workasana-backend-xlpc.vercel.app/teams",
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -31,7 +31,7 @@ export default function Teams() {
     e.preventDefault();
 
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/teams",
+      "https://workasana-backend-xlpc.vercel.app/teams",
       {
         method: "POST",
         headers: {

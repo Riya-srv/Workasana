@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://workasana-backend-psi.vercel.app";
+const API_BASE_URL = "https://workasana-backend-xlpc.vercel.app";
 
 export const signupUser = async (userData) => {
   const res = await fetch(`${API_BASE_URL}/signup`, {

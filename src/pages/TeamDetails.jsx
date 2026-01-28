@@ -11,7 +11,7 @@ export default function TeamDetails() {
 
   const fetchTeam = async () => {
     const res = await fetch(
-      `https://workasana-backend-psi.vercel.app/teams/${id}`,
+      `https://workasana-backend-xlpc.vercel.app/teams/${id}`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -31,7 +31,7 @@ export default function TeamDetails() {
     const updatedMembers = [...team.members, newMember].map(m => m.trim()).filter(m => m.length > 0);  
 
     const res = await fetch(
-      `https://workasana-backend-psi.vercel.app/teams/${id}`,
+      `https://workasana-backend-xlpc.vercel.app/teams/${id}`,
       {
         method: "PUT",
         headers: {

@@ -12,7 +12,7 @@ export default function Projects() {
 
   const fetchProjects = async () => {
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/projects",
+      "https://workasana-backend-xlpc.vercel.app/projects",
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -22,7 +22,7 @@ export default function Projects() {
 
   const fetchTasks = async () => {
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/tasks",
+      "https://workasana-backend-xlpc.vercel.app/tasks",
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -33,7 +33,7 @@ export default function Projects() {
   const fetchUsers = async () => {
   try {
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/users",
+      "https://workasana-backend-xlpc.vercel.app/users",
       { headers: { Authorization: `Bearer ${token}` } }
     );
     const data = await res.json();
@@ -49,17 +49,24 @@ export default function Projects() {
     fetchUsers();
   }, []);
 
-  const grouped = projects.map((project) => ({
-    project,
-    tasks: tasks.filter((t) => {
-      const projId = typeof t.project === "string" ? t.project : t.project?._id;
-      return projId === project._id;
-    }),
-  }));
 
   const applyFilters = (task) => {
-    if (tagFilter && !task.tags?.includes(tagFilter)) return false;
-    if (ownerFilter && !task.owners?.includes(ownerFilter)) return false;
+      if (tagFilter) {
+    const hasTag = task.tags?.some(tag =>
+      typeof tag === "string"
+        ? tag === tagFilter
+        : tag?.name === tagFilter
+    );
+
+    if (!hasTag) return false;
+  }
+     if (ownerFilter) {
+    const hasOwner = task.owners?.some(
+      owner => owner?._id === ownerFilter
+    );
+
+    if (!hasOwner) return false;
+  }
     return true;
   };
 
@@ -67,6 +74,19 @@ export default function Projects() {
     localStorage.removeItem("token");
     navigate("/login");
   };
+
+  const filteredTasks = tasks.filter(applyFilters);
+
+  const grouped = projects.map(project => ({
+      project,
+      tasks: filteredTasks.filter(
+        t =>
+          (typeof t.project === "object"
+            ? t.project._id
+            : t.project) === project._id
+      )
+    }))
+    .filter(g => g.tasks.length > 0);
 
   return (
     <div className="container-fluid">
@@ -145,7 +165,7 @@ export default function Projects() {
                 </thead>
 
                 <tbody className="project-table-rows">
-                  {tasks.filter(applyFilters).map((task) => (
+                  {tasks.map((task) => (
                     <tr key={task._id}>
                       <td>{task.name}</td>
                       <td>
@@ -198,7 +218,7 @@ export default function Projects() {
                 </tbody>
               </table>
 
-              {tasks.filter(applyFilters).length === 0 && (
+              {tasks.length === 0 && (
                 <p className="text-muted">No tasks match the filters.</p>
               )}
             </div>

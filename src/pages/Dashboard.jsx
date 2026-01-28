@@ -44,7 +44,7 @@ export default function Dashboard() {
   const fetchProjects = async () => {
     try {
       const res = await fetch(
-        "https://workasana-backend-psi.vercel.app/projects",
+        "https://workasana-backend-xlpc.vercel.app/projects",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data = await res.json();
@@ -57,7 +57,7 @@ export default function Dashboard() {
   const fetchTasks = async () => {
     try {
       const res = await fetch(
-        "https://workasana-backend-psi.vercel.app/tasks",
+        "https://workasana-backend-xlpc.vercel.app/tasks",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data = await res.json();
@@ -70,7 +70,7 @@ export default function Dashboard() {
   const fetchUsers = async () => {
   try {
     const res = await fetch(
-      "https://workasana-backend-psi.vercel.app/users",
+      "https://workasana-backend-xlpc.vercel.app/users",
       { headers: { Authorization: `Bearer ${token}` } }
     );
     const data = await res.json();
@@ -83,7 +83,7 @@ export default function Dashboard() {
   const fetchTeams = async () => {
     try {
       const res = await fetch(
-        "https://workasana-backend-psi.vercel.app/teams",
+        "https://workasana-backend-xlpc.vercel.app/teams",
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data = await res.json();
@@ -104,7 +104,7 @@ export default function Dashboard() {
     e.preventDefault();
     try {
       const res = await fetch(
-        "https://workasana-backend-psi.vercel.app/projects",
+        "https://workasana-backend-xlpc.vercel.app/projects",
         {
           method: "POST",
           headers: {
@@ -116,7 +116,7 @@ export default function Dashboard() {
       );
 
       if (res.ok) {
-        toast.success("✅ Project created successfully!");
+        toast.success("Project created successfully!");
         setShowProjectModal(false);
         setNewProject({ name: "", description: "", status: "Planned" });
         fetchProjects();
@@ -141,7 +141,7 @@ export default function Dashboard() {
 
     try {
       const res = await fetch(
-        "https://workasana-backend-psi.vercel.app/tasks",
+        "https://workasana-backend-xlpc.vercel.app/tasks",
         {
           method: "POST",
           headers: {
@@ -153,7 +153,7 @@ export default function Dashboard() {
       );
 
       if (res.ok) {
-        toast.success("✅ Task created successfully!");
+        toast.success("Task created successfully!");
         setShowTaskModal(false);
         setNewTask({
           name: "",
@@ -355,7 +355,7 @@ export default function Dashboard() {
 
                       {/* Team Name (plain string) */}
                       <p className="text-muted">
-                        {task.team} — {task.owners.map(o => o.name).join(", ")}
+                        {task.team} — {task.owners?.map(o => o.name).join(", ")}
                       </p>
 
 

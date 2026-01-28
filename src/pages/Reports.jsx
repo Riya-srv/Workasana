@@ -21,7 +21,7 @@ ChartJS.register(
 );
 
 export default function Reports() {
-  const backend = "https://workasana-backend-psi.vercel.app";
+  const backend = "https://workasana-backend-xlpc.vercel.app";
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {

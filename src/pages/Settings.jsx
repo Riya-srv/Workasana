@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 export default function Settings() {
-  const backend = "https://workasana-backend-psi.vercel.app";
+  const backend = "http://localhost:3000";
   const navigate = useNavigate();
 
   const [projects, setProjects] = useState([]);

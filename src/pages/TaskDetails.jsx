@@ -2,19 +2,22 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { NavLink } from "react-router-dom";
 
-const members = [
-  { id: "6935ba99e146def03997ef1b", name: "John" },
-  { id: "6935bcb1e146def03997ef1f", name: "James" },
-  { id: "6935be0aa08d005c21e46e77", name: "Ben Grimes" },
-];
+
+
+// const members = [
+//   { id: "6935ba99e146def03997ef1b", name: "John" },
+//   { id: "6935bcb1e146def03997ef1f", name: "James" },
+//   { id: "6935be0aa08d005c21e46e77", name: "Ben Grimes" },
+// ];
 
 export default function TaskDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [task, setTask] = useState(null);
+  const [users, setUsers] = useState([]);
 
-  const backend = "https://workasana-backend-psi.vercel.app";
+  const backend = "https://workasana-backend-xlpc.vercel.app";
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -25,6 +28,16 @@ export default function TaskDetails() {
       .then((res) => res.json())
       .then((data) => setTask(data));
   }, [id]);
+
+  useEffect(() => {
+  const token = localStorage.getItem("token");
+
+  fetch(`${backend}/users`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+    .then(res => res.json())
+    .then(data => setUsers(data));
+}, []);
 
   const markComplete = async () => {
     const token = localStorage.getItem("token");
@@ -61,10 +74,21 @@ export default function TaskDetails() {
     ? Math.ceil((due - today) / (1000 * 60 * 60 * 24))
     : "-";
 
-  const ownerNames =
-    task.owners
-      ?.map((o) => o.name || members.find((m) => m.id === o)?.name)
-      .join(", ") || "No owners";
+const ownerNames =
+  Array.isArray(task.owners) && task.owners.length
+    ? task.owners
+        .map(o => {
+          // case 1: populated owner object
+          if (typeof o === "object" && o.name) return o.name;
+
+          // case 2: owner id
+          const user = users.find(u => u._id === o);
+          return user?.name;
+        })
+        .filter(Boolean)
+        .join(", ")
+    : "No Owners";
+
 
   return (
     <div className="d-flex">
@@ -110,7 +134,7 @@ export default function TaskDetails() {
 
           <p>
             <strong>Owners:</strong>{" "}
-            {task.owners?.length ? task.owners.join(", ") : "No Owners"}
+            {ownerNames}
           </p>
 
           <p>
@@ -131,7 +155,7 @@ export default function TaskDetails() {
             <p>
               <strong>Time To Complete:</strong>{" "}
               {task.status === "Completed"
-                ? "Completed"
+                ? "NA"
                 : task.timeToComplete + " hrs"}
             </p>
           </div>
@@ -140,7 +164,9 @@ export default function TaskDetails() {
               className="btn btn-success px-4 py-2"
               onClick={markComplete}
             >
-              Mark as Complete
+              {task.status === "Completed"
+                ? "Completed"
+                : "Mark as Completed"}
             </button>
           </div>
         </div>
