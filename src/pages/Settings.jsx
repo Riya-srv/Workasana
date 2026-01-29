@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 export default function Settings() {
-  const backend = "http://localhost:3000";
+  const backend = "https://workasana-backend-xlpc.vercel.app";
   const navigate = useNavigate();
 
   const [projects, setProjects] = useState([]);
@@ -44,7 +44,7 @@ export default function Settings() {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
-    toast.success("✅ Project deleted successfully!");
+    toast.success("Project deleted successfully!");
 
     fetchAll();
   };
@@ -56,7 +56,7 @@ export default function Settings() {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
-    toast.success("✅ Task deleted successfully!");
+    toast.success("Task deleted successfully!");
 
     fetchAll();
   };
@@ -68,7 +68,7 @@ export default function Settings() {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
-    toast.success("✅ Team deleted successfully!");
+    toast.success("Team deleted successfully!");
 
     fetchAll();
   };
