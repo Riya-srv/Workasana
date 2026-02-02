@@ -1,16 +1,111 @@
-# React + Vite
+# Workasana
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Workasana is a full-stack Task, Project, and Team Management application designed to help users track work, visualize progress, and manage productivity. Built using React, Bootstrap, Node.js, Express, and MongoDB, it includes dashboards, reports, CRUD operations, authentication, and real-time updates.
 
-Currently, two official plugins are available:
+---
+## Demo Link
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[Live Demo](https://workasana-r13c.vercel.app/)
 
-## React Compiler
+---
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+git clone https://github.com/Riya-srv/Workasana.git
+cd <your-repo>
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies
+- React JS
+- React Router
+- Node JS
+- Express
+- MongoDB
+
+## Demo Video
+Watch a walkthrough (5-7 minutes) of all the major features of this app: [Video](https://drive.google.com/drive/folders/1ucekIxONltDqPEvc4eLEpDvsyUHeNLw5?usp=sharing)
+
+---
+## Features
+**Authentication**
+- User signup & login
+- JWT-based authentication
+
+**Dashboard** 
+- Create, filter and view projects.
+- Create, filter and view Tasks associated with projects.
+- Search Projects and Tasks feature is added.
+- Task cards re-directs to Task Details page.
+
+
+**Projects Page**
+- All the Projects are listed with Tasks associate to them.
+- Filter by Tag and User is applicable.
+
+**Team Page**
+- Team cards are displayed with Team name and member initials.
+- Clicking on each card re-directs to Team Details.
+- Team Details page allow to add new members to the team.
+
+
+**Reports Page**
+- Number of Task Closed Last week
+- Number of hours pending
+- Number of Tasks Closed by the teams
+
+**Settings Page** 
+- Deletion of Projects
+- Deletion of Tasks
+- Deletion of Teams
+
+
+
+---
+## API Reference
+
+**Auth**
+| Method | Route | Description |
+| :------- | :------: | -------: |
+| POST | /signup | Register user |
+| POST | /login |	Login user |
+| GET | /auth/me |	Get logged-in user |
+| GET | /users |	Get all logged-in users |
+
+**Projects**
+| Method | Route | Description |
+| :------- | :------: | -------: |
+| GET | /projects | Get all projects |
+| POST | /projects | Create project |
+| DELETE | /projects/:id | Delete Project |
+
+**Teams**
+| Method | Route | Description |
+| :------- | :------: | -------: |
+| GET | /teams | Get all teams |
+| POST | /teams | Create Team |
+| GET | /teams/:id | Get Team by ID|
+| PUT | /teams/:id | Get Team by ID and Update|
+| DELETE | /teams/:id | Delete Team |
+
+**Tags**
+| Method | Route | Description |
+| :------- | :------: | -------: |
+| GET | /tags |	Get all Tags |
+| POST | /tags | Create tags |
+
+**Tasks**
+| Method | Route | Description |
+| :------- | :------: | -------: |
+| POST | /tasks | Create Task |
+| PATCH | /tasks/:id | Get Task by ID and Update |
+| GET | /tasks | Get all tasks |
+| GET | /tasks/:id | Get task by ID |
+| DELETE | /tasks/:id | Delete Task |
+
+
+## Contact
+For bugs or feature request, please reach out to riyasrv2211@gmail.com
